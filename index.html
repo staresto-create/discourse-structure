@@ -77,6 +77,7 @@
   .stat-pill{flex:1; min-width:96px; border:1px solid var(--rule); border-radius:4px; background:var(--surface); padding:11px 6px; text-align:center;}
   .stat-pill .num{font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-weight:600; font-size:20px;}
   .stat-pill .lbl{font-size:11px; color:var(--ink-soft); margin-top:2px;}
+  .stat-note{font-size:12px; color:var(--ink-soft); margin:8px 0 0; line-height:1.6;}
   .stats-actions{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 4px;}
   /* 常駐底線：手機沒有 hover，只靠 :hover 顯示底線等於毫無提示，
      cursor:pointer 在手機上也不存在。本題庫的紅字也用在不能點的文字上，
@@ -124,6 +125,8 @@
   .year-item:hover{background:var(--tint-warm4);}
   .year-item.sel{background:var(--tint-crimson);}
   .year-item .cnt{color:var(--ink-soft); font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-size:11.5px; white-space:nowrap;}
+  button.year-item{width:100%; background:none; border:none; border-bottom:1px dashed var(--rule); text-align:left; font-family:inherit; color:var(--ink); border-radius:0; cursor:pointer;}
+  button.year-item:last-child{border-bottom:none;}
 
   .big-btn{
     display:block; width:100%; text-align:center; cursor:pointer;
@@ -383,7 +386,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 </style>
 <style id="print-paper">
 /* 紙本列印版面（2026-10-23）：只影響列印，畫面不變。印出來像考卷，且不印任何會透露答案的東西：
-   篇名、題型與刪去法標籤、整題回收說明、解析、中譯、批改結果都不印；空格印成空白，句子選項列在文章後面。
+   篇名、題型與刪去法標籤、重複使用的說明、解析、中譯、批改結果都不印；空格印成空白，句子選項列在文章後面。
    已批改的畫面含答案，整頁不印，改印一行說明。 */
 .print-blank, .print-opts{display:none;}
 @media print{
@@ -460,7 +463,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   </header>
 
   <div id="homeView">
-    <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../JCEE-vocab-questions/howto.html">怎麼使用這個題庫</a><a href="../JCEE-vocab-questions/find.html">找功能</a></div><div class="ubrow"><span class="ublab">同一題庫</span><a href="how/">怎麼解</a><a href="map/">題目地圖</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-hist">我的學習歷程</a><a href="#u-range">依考別／規格篩選</a><a href="#u-topic">篩選文章主題</a><a href="#adapt">仿真練習</a><a href="#u-about">關於本題庫的資料</a></div><div class="ubnote">支援深色模式（夜間模式），會自動配合手機或電腦的外觀設定。</div></nav>
+    <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../JCEE-vocab-questions/howto.html">怎麼使用這個題庫</a><a href="../JCEE-vocab-questions/find.html">找功能</a></div><div class="ubrow"><span class="ublab">同一題庫</span><a href="how/">怎麼解</a><a href="map/">題目地圖</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-hist">我的學習歷程</a><a href="#u-range">依考別／規格篩選</a><a href="#u-topic">篩選文章主題</a><a href="#adapt">改編練習</a><a href="#u-about">關於本題庫的資料</a></div><div class="ubnote">支援深色模式（夜間模式），會自動配合手機或電腦的外觀設定。</div></nav>
     <div data-start-here></div>
     <div class="card" id="u-start">
       <p class="home-lead">今天，先練一回。</p>
@@ -581,7 +584,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <details class="sk-box">
         <summary><div class="sk-title">有四處收錄方式需要說明</div></summary>
         <div>
-          <b>107 年起施測指考參考試卷的篇章結構，與 103 年指考逐段逐字完全相同</b>，屬於官方整題回收。本題庫把兩份試卷各自獨立收錄，不合併也不刪除其中一份——因為它們是兩份不同的官方文件，練習時可以互相對照。一回一回練的時候，這兩篇算同一篇文章：做完其中一篇，另一篇也算做完，同一輪只會出其中一篇，優先出指考 103 年那一篇。作答時若覺得眼熟，不是錯覺。<br><br>
+          <b>107 年起施測指考參考試卷的篇章結構，與 103 年指考逐段逐字完全相同</b>，大考中心把同一篇文章再用了一次。本題庫把兩份試卷各自獨立收錄，不合併也不刪除其中一份——因為它們是兩份不同的官方文件，練習時可以互相對照。一回一回練的時候，這兩篇算同一篇文章：做完其中一篇，另一篇也算做完，同一輪只會出其中一篇，優先出指考 103 年那一篇。作答時若覺得眼熟，不是錯覺。<br><br>
           <b>91 年指考的篇章結構是兩篇</b>（第一篇題號 41–45，第二篇 46–50），本題庫兩篇都收錄，在篇名上標為「第一篇」「第二篇」。<br><br><b>99 課綱指考參考試卷（102 年施測）與 100 年研究用試卷</b>是同一組題目，選文有五處小幅改寫，其中一處是第 33 題的空格位置不同。兩篇各自獨立收錄，一回一回練的時候也當成兩篇。<br><br><b>111 學年度起適用學測參考試卷與指考 108 年</b>用的是同一篇選文，但空格數、空格位置與選項不同（前者 4 選 4，後者 6 選 5），所以當成兩篇不同的題目，練習時可互相對照。
         </div>
       </details>
@@ -589,7 +592,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <div class="sec-title" id="u-hist">我的學習歷程</div>
       <div class="stats-box" id="statsBox"></div>
       <div class="stats-actions">
-        <button class="link-btn" onclick="startWrongBook()">📕 只練錯題本(<span id="wrongCount">0</span>題)</button>
+        <button class="link-btn" onclick="startWrongBook()">📕 只練錯題本（<span id="wrongCount">0</span>題）</button>
         <button class="link-btn" onclick="showHistory()">📊 查看詳細記錄</button>
         <button class="link-btn" onclick="clearHistory()">清除學習歷程統計</button>
         <button class="link-btn" onclick="clearWrongBook()">清除錯題本</button>
@@ -639,7 +642,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <details class="ord-more" id="orderNote"><summary>這幾種順序怎麼排？</summary><div><p style="margin:6px 0 0;"><b>由易到難</b>：以一篇文章為單位，先算出這一篇各題全體考生答對率的平均，再從平均最高的文章開始出；<b>由難到易</b>則反過來。兩種順序遇到平均答對率相同的文章，都是年度較新的排前面。下方「選擇年度／篇章」的清單也依這個順序排列，每一篇旁邊標出平均答對率。</p><p style="margin:6px 0 0;"><b>依年份</b>：先學測、再指考，最後是改編練習，各自由新的年度排到舊的年度；同一年先出正式考試，再出補考，最後是參考試卷、試辦考試與研究用試卷。</p><p style="margin:6px 0 0;"><b>隨機</b>：從符合條件的文章裡任意抽，做完的文章也可能再出現；清單則照年份排列。</p><p style="margin:6px 0 0;"><b>怎麼開始</b>：在清單裡點一篇再按「開始練習」，就只做那一篇。沒有點選的話，會依上面選的出題順序，從目前列出的文章開始一回。由易到難、由難到易、依年份這三種順序，都會先出你<b>還沒做完</b>的文章，所以下一回會接著上一回出；整個範圍都做完了，就再練一輪。</p><p style="margin:6px 0 0;"><b>沒有答對率的文章</b>：補考（含指考 93 年補救考試）、參考試卷、試辦考試與研究用試卷沒有官方逐題答對率，列在最後（依年份時不特別挪後）。列在最後不代表比較難，只是沒有答對率可以排。改編練習是本題庫自己改編的，也沒有官方答對率，列在所有歷屆試題之後。答對率是各年當屆考生的結果，學測和指考的考生不是同一群，選項數也不一樣（指考 99 年以前 5 選 5，100 年起 6 選 5；學測 114 年以前 4 選 4，115 年起 5 選 4），不同年度、不同考試只能大致比較。107 年起施測指考參考試卷與指考 103 年的選文逐字相同；這兩篇做完其中一篇，另一篇也算做完，同一輪也只會出其中一篇，而且優先出指考 103 年那一篇。99 課綱指考參考試卷與 100 年研究用試卷的選文有五處小幅改寫；111 學年度起適用學測參考試卷與指考 108 年則是選文相同，空格與選項不同。這兩組都還是算兩篇，所以同一輪可能兩篇都會出到。</p></div></details>
 
       <div class="sec-title">選擇年度／篇章</div>
-      <div class="year-list" id="yearList"></div>
+      <div class="year-list" id="yearList" role="listbox" aria-label="篇章清單"></div>
 
       <p class="btn-hint" style="margin:0 0 8px;">點一篇再按「開始練習」，只做那一篇（再點一次就取消選取）；沒有點選的話，會依上面的出題順序，從目前列出的文章開始一回（每回 <span class="rangePn">1</span> 篇）。</p>
       <button class="big-btn" id="startBtn" onclick="startSelected()">開始練習</button>
@@ -912,16 +915,19 @@ function buildYearList(){
   }
   ps.forEach(p => {
     const cnt = ITEMS.filter(it=>it.passageId===p.id).length;
-    const row = document.createElement('div');
+    const row = document.createElement('button');
+    row.type = 'button';
     row.className = 'year-item' + (curPid===p.id ? ' sel' : '');
+    row.setAttribute('role','option');
+    row.setAttribute('aria-selected', curPid===p.id ? 'true' : 'false');
     const tstat = p.titleStatus ? ' <span class="cnt">暫定標題</span>' : '';
     const etype = showType(p) ? ` <span class="cnt">${p.examType}</span>` : '';
     row.innerHTML = `<span>${examYear(p)} · ${dispTitle(p)}${tstat}${etype}</span>`
                   + `<span class="cnt">${cnt}題・${elimLabel(p)}${rateTag(p)}</span>`;
     row.onclick = () => {
-      if(curPid === p.id){ curPid = null; row.classList.remove('sel'); return; }   // 再點一次已選的那一篇，取消選取
-      document.querySelectorAll('.year-item').forEach(r=>r.classList.remove('sel'));
-      row.classList.add('sel'); curPid = p.id;
+      if(curPid === p.id){ curPid = null; row.classList.remove('sel'); row.setAttribute('aria-selected','false'); return; }   // 再點一次已選的那一篇，取消選取
+      document.querySelectorAll('.year-item').forEach(r=>{ r.classList.remove('sel'); r.setAttribute('aria-selected','false'); });
+      row.classList.add('sel'); row.setAttribute('aria-selected','true'); curPid = p.id;
     };
     list.appendChild(row);
   });
@@ -948,14 +954,19 @@ function renderStatsBox(){
      <div class="stat-pill"><div class="num">${rate}%</div><div class="lbl">整體正確率</div></div>
      <div class="stat-pill"><div class="num">${wrong.length}</div><div class="lbl">錯題本題數</div></div>`;
   const wc = document.getElementById('wrongCount'); if(wc) wc.textContent = wrong.length;
+  { let blocked = false; try{ blocked = !storageOK; }catch(e){}   // 瀏覽器擋住儲存時，說明為什麼上面的數字和「已做完幾篇」對不起來
+    const sb = document.getElementById('statsBox'); let note = document.getElementById('statsNote');
+    if(blocked){ if(!note && sb){ note = document.createElement('p'); note.id = 'statsNote'; note.className = 'stat-note'; sb.parentNode.insertBefore(note, sb.nextSibling); }
+      if(note) note.textContent = '這個瀏覽器不讓本站存紀錄（常見於無痕視窗）：上面的作答題數和錯題本不會增加；「已做完幾篇」只算這次打開的頁面，關掉就歸零。題目照樣可以做，想留下紀錄請改用一般視窗。'; }
+    else if(note) note.remove(); }
   if(typeof updatePrintWrongSub==='function') updatePrintWrongSub();
 }
 function clearHistory(){
-  if(!confirm('確定要清除「學習歷程統計」嗎？(不會影響錯題本)')) return;
+  if(!confirm('確定要清除「學習歷程統計」嗎？（不會影響錯題本）')) return;
   localStorage.removeItem(HISTORY_KEY); renderStatsBox();
 }
 function clearWrongBook(){
-  if(!confirm('確定要清除「錯題本」嗎？(不會影響學習歷程統計)')) return;
+  if(!confirm('確定要清除「錯題本」嗎？（不會影響學習歷程統計）')) return;
   localStorage.removeItem(WRONG_KEY); renderStatsBox();
 }
 
@@ -1147,7 +1158,7 @@ function stopHint(bottom){
   const tail = bottom ? '' : '解析在下方。';
   if(rctx.mode === 'rand') return tail + '想先停也可以按「回選單」。';
   if(isTestMode()) return tail + '想先停也可以按「回選單」（測試模式不記錄做完的文章）。';
-  if(!storageOK) return tail + '想先停也可以按「回選單」（這個瀏覽器擋住了儲存，關掉頁面後不會保留）。';
+  if(!storageOK) return tail + '想先停也可以按「回選單」（這個瀏覽器不讓本站存紀錄，關掉頁面後不會保留）。';
   return tail + '想先停也可以按「回選單」：做完的文章會記錄下來，下一回從還沒做完的文章接著出。';
 }
 function passWords(q){
@@ -1193,7 +1204,7 @@ function showRoundResult(){
   else lines.push((c.label.replace('符合條件的文章', '符合條件的歷屆試題') + '共 ' + P + ' 篇' + (P === c.pool.length ? '' : '（改編練習不計）')) + '，你已做完 ' + D + ' 篇。' + (allDone && c.mode !== 'rand' ? '都做完了；再按下方的按鈕，會再練一輪。' : ''));
   if(P > 0 && c.mode !== 'rand' && c.mode !== 'year' && c.noRate) lines.push('這一回有 ' + c.noRate + ' 篇沒有官方答對率；這類文章列在整個順序的最後。');
   if(isTestMode()) lines.push('這一回是測試模式，沒有計入學習歷程與錯題本。');
-  else if(!storageOK) lines.push('這個瀏覽器擋住了儲存，學習歷程與錯題本沒有存下來。');
+  else if(!storageOK) lines.push('這個瀏覽器不讓本站存紀錄，學習歷程與錯題本沒有存下來。');
   else if(st.w) lines.push('這一回答錯的 ' + st.w + ' 題已放進錯題本，隨時可複習。');
   document.getElementById('roundProg').textContent = lines.join('\n');
   document.getElementById('roundWrongBtn').style.display = (!isTestMode() && storageOK && st.w) ? '' : 'none';
@@ -1204,7 +1215,18 @@ function showRoundResult(){
   try{ document.getElementById('roundHead').focus({preventScroll:true}); }catch(e){}
   try{ window.scrollTo(0, 0); }catch(e){}
 }
-function showView(id){
+/* 畫面切換：首頁、作答、歷程、結果。進入作答與結果時多記一筆瀏覽紀錄，手機返回鍵會回到首頁，而不是直接離開這一頁 */
+let skipPop = false;
+function stripP(){ try{ if(/^#p-/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search); }catch(e){} }   // 返回選單後，網址不再帶單篇連結，重新整理才不會又直接打開那一篇
+try{ history.scrollRestoration = 'manual'; }catch(e){}
+function showView(id, fromPop){
+  if(!fromPop){
+    try{
+      if(id === 'home'){ if(!skipPop && history.state && history.state.quiz){ skipPop = true; history.back(); } }
+      else if(history.state && history.state.quiz) history.replaceState({quiz:1}, '');
+      else history.pushState({quiz:1}, '');
+    }catch(e){}
+  }
   document.body.classList.toggle('inQuiz', id !== 'home');   // 作答與結果畫面不顯示「↑ 單元列」浮動鈕
   ['home','practice','history','round'].forEach(v => { document.getElementById(v+'View').style.display = v === id ? 'block' : 'none'; });
 }
@@ -1255,15 +1277,40 @@ function buildWrongSheet(){
 }
 function clearWrongSheet(){ const b = document.getElementById('printSheet'); if(b) b.innerHTML = ''; document.body.classList.remove('hasSheet'); }
 function printWrongPassages(){ if(buildWrongSheet()) safePrint(); }
+/* 篇章清單：方向鍵上下移動、Home／End 跳到頭尾（清單標成 listbox，鍵盤要能用方向鍵） */
+document.addEventListener('keydown', function(e){
+  const t = e.target; if(!t || !t.classList || !t.classList.contains('year-item')) return;
+  const k = e.key; if(k !== 'ArrowDown' && k !== 'ArrowUp' && k !== 'Home' && k !== 'End') return;
+  const list = Array.prototype.slice.call(t.parentElement.querySelectorAll('.year-item')).filter(x => !x.disabled && x.offsetParent !== null);
+  const i = list.indexOf(t); if(i < 0) return;
+  let n = k === 'ArrowDown' ? i + 1 : k === 'ArrowUp' ? i - 1 : k === 'Home' ? 0 : list.length - 1;
+  n = Math.max(0, Math.min(list.length - 1, n));
+  if(list[n]){ e.preventDefault(); list[n].focus(); }
+});
 window.addEventListener('afterprint', clearWrongSheet);
 
-function goHome(){
+
+function goHome(fromPop){
   clearWrongSheet();
   if(rctx) curPid = null;   // 從一回回到選單：清單不要停在這一回的最後一篇，免得「開始練習」又重開那一篇
   rctx = null; rstats = null;
-  showView('home');
+  showView('home', fromPop === true);
   closeSheet(); buildYearList(); window.scrollTo(0,0); scrMountStrip(); renderProgress();
+  stripP();
 }
+window.addEventListener('popstate', function(){
+  if(skipPop){
+    skipPop = false;
+    const home0 = document.getElementById('homeView');
+    if(home0 && home0.style.display === 'none'){ try{ history.pushState({quiz:1}, ''); }catch(e){} return; }   // 回選單的同一瞬間又進了作答：補回一筆紀錄
+    stripP();
+    try{ scrollToStart(); }catch(e){}
+    return;
+  }
+  const home = document.getElementById('homeView');
+  if(home && home.style.display !== 'none') return;
+  goHome(true);
+});
 /* 接續上次（2026-10-23）：記下這一篇，供各站首頁與總站的「接續上次」使用。
    只存在這台裝置的這個瀏覽器；共用模組讀不到時，下面每一處都安靜略過，不影響作答。 */
 function scr(f){
@@ -1881,7 +1928,10 @@ function applyAdaptHash(){
   }
   const g0 = document.getElementById('examGrid'); const box = g0 ? (g0.previousElementSibling || g0) : null; if(box) box.scrollIntoView({block:'start'});
 }
-init().then(function(){ applyAdaptHash(); applyTopicHash(); scrMountStrip(); startFromPHash(); });
+init().then(function(){ applyAdaptHash(); applyTopicHash(); scrMountStrip(); startFromPHash();
+  /* 重新整理後畫面在選單，但瀏覽紀錄還記著「作答中」：清掉，免得第一次按返回沒有反應（要等上面決定開不開題目之後才能判斷） */
+  try{ const h = document.getElementById('homeView'); if(h && h.style.display !== 'none' && history.state && history.state.quiz) history.replaceState(null, ''); }catch(e){}
+});
 </script>
 <a class="toBar" id="toBar" href="#unitbar" hidden>↑ 單元列</a>
 <script>
